@@ -22,11 +22,11 @@ Each item is self-contained. When sibling `principle-*` skills are installed bes
 - **Make illegal states unrepresentable.** Replace optional-field bags with sum types, keep switches exhaustive, derive types from authoritative schemas, and reject `any`/unsafe casts. See [Type System Discipline](../principle-type-system-discipline/SKILL.md).
 - **Derive instead of sync.** Keep mutable state minimal and single-sourced. If two flags, maps, or files must stay in sync by convention, collapse them into one source of truth. See [Minimize Reader Load](../principle-minimize-reader-load/SKILL.md).
 - **Keep the diff flat and local.** Avoid threading a new signal through 4+ layers when a direct path exists. Consolidate duplicated rules into one helper. See [Laziness Protocol](../principle-laziness-protocol/SKILL.md).
-- **Fix root causes, not symptoms.** When fixing a bug, trace to the cause, grep for sibling instances of the same pattern, and resist nil-check patches or comments justifying a workaround. See [Fix Root Causes](../principle-fix-root-causes/SKILL.md).
+- **Fix root causes, not symptoms.** When fixing a bug, trace back to the first place the system went wrong and fix it there. Ask whether the state that triggered it is legitimate: if so, handle it; if it should never exist, find what produced it instead of guarding, retrying, or swallowing it. Find every sibling instance of the same fault. See [Fix Root Causes](../principle-fix-root-causes/SKILL.md).
 
 ## Gate 3, Before Declaring Done (Proof)
 
-- **Test behavior, not implementation.** Call the code the way its users do and assert literal observable outcomes. Reject tests that only assert mock calls, weak checks (`toBeTruthy`, `!Contains(wrong)`), or stubbed boundaries that hide real lifecycle interactions. See [Test Behavior, Not Implementation](../principle-test-behavior-not-implementation/SKILL.md).
+- **Test behavior, not implementation.** Assert what users of the code observe through its interface. Keep a test only if it fails when the behavior breaks and still passes when only the internals change. Reject weak checks (`toBeTruthy`), mock-call-only assertions, expected values computed by the code under test, and stubbed boundaries that hide real lifecycle interactions. See [Test Behavior, Not Implementation](../principle-test-behavior-not-implementation/SKILL.md).
 - **Prove it works on the real path.** Run the real check (tests, typecheck, lint, live app or end-to-end flow) and inspect the actual output, not a proxy or "it compiles". See [Prove It Works](../principle-prove-it-works/SKILL.md).
 - **Reread the diff for slop.** Delete dead branches, stale comments, unused flags, and speculative guards before handing off.
 
@@ -46,7 +46,7 @@ Apply these only when the trigger matches.
 
 | Trigger | Principle | Rule |
 |---|---|---|
-| Two or more fixes sharing one premise failed the same gate | [Attack the Premise](../principle-attack-the-premise/SKILL.md) | Write down the shared premise, count which actors hold the skew, and remove the asymmetry instead of patching around it. |
+| Two or more fixes sharing one premise failed the same gate | [Attack the Premise](../principle-attack-the-premise/SKILL.md) | Write down the shared premise and test it with an observation that would come out differently if it were false, before writing another fix that assumes it. |
 | Replacing an internal API that still has callers | [Migrate Callers Then Delete Legacy APIs](../principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | Migrate all internal callers and delete the old API in the same wave instead of keeping compatibility layers. |
 | Multi-step sweep, migration, or stacked PRs/changes | [Sequence Work into Verifiable Units](../principle-sequence-verifiable-units/SKILL.md) | Split into small units that each end in a green check, and stack them so the order proves itself (failing test before fix, subtraction before reshape). |
 | Planned rewrite with explicit phase boundaries (do not use on normal stacked PRs) | [Outcome-Oriented Execution](../principle-outcome-oriented-execution/SKILL.md) | Converge on the target architecture instead of preserving throwaway compatibility states; declare scoped intermediate breakage explicitly. |

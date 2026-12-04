@@ -48,10 +48,10 @@ Read the linked leaf `SKILL.md` in full for any principle whose trigger matches 
 
 | Principle | Apply when | Rule |
 |---|---|---|
-| [Fix Root Causes](../principle-fix-root-causes/SKILL.md) | Debugging any defect | Reproduce first, trace to the root cause, grep for sibling instances, and resist symptom guards. |
-| [Attack the Premise](../principle-attack-the-premise/SKILL.md) | Two or more fixes sharing one premise have failed the same gate | Write down the premise, count which actors hold the skew, and remove the asymmetry instead of writing another patch. |
+| [Fix Root Causes](../principle-fix-root-causes/SKILL.md) | Debugging any defect | Reproduce first and trace back to the first place the system went wrong. Guard a state only when it is legitimate; otherwise find what produced it. Fix every sibling instance. |
+| [Attack the Premise](../principle-attack-the-premise/SKILL.md) | Two or more fixes sharing one premise have failed the same gate | Write down the premise and test it directly, looking at how the failures are distributed, before writing another fix that assumes it. |
 | [Explain the Number](../principle-explain-the-number/SKILL.md) | Before you measure, or trust, report or act on a measured number (speedup, regression, throughput, latency, eval result) | Name what limits the number and rule out that it measured something other than the work: errors, skipped or cached work, noise. Perf numbers also go through benchmark-checklist. |
-| [Test Behavior, Not Implementation](../principle-test-behavior-not-implementation/SKILL.md) | Writing, changing, or keeping any test | Call the code the way its users do and assert literal observable outcomes. Delete or rewrite tests that pass when imports return `undefined`. |
+| [Test Behavior, Not Implementation](../principle-test-behavior-not-implementation/SKILL.md) | Writing, changing, or keeping any test | Assert what users observe through the interface. Keep a test only if it fails when the behavior breaks and survives a change to the internals. |
 | [Prove It Works](../principle-prove-it-works/SKILL.md) | Before declaring any task done | Verify against the real artifact and runtime path, never a proxy, self-report, or "it compiles". |
 
 ## Execution and Delivery
