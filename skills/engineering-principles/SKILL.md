@@ -50,6 +50,7 @@ Read the linked leaf `SKILL.md` in full for any principle whose trigger matches 
 |---|---|---|
 | [Fix Root Causes](../principle-fix-root-causes/SKILL.md) | Debugging any defect | Reproduce first, trace to the root cause, grep for sibling instances, and resist symptom guards. |
 | [Attack the Premise](../principle-attack-the-premise/SKILL.md) | Two or more fixes sharing one premise have failed the same gate | Write down the premise, count which actors hold the skew, and remove the asymmetry instead of writing another patch. |
+| [Explain the Number](../principle-explain-the-number/SKILL.md) | Before you measure, or trust, report or act on a measured number (speedup, regression, throughput, latency, eval result) | Name what limits the number and rule out that it measured something other than the work: errors, skipped or cached work, noise. Perf numbers also go through benchmark-checklist. |
 | [Test Behavior, Not Implementation](../principle-test-behavior-not-implementation/SKILL.md) | Writing, changing, or keeping any test | Call the code the way its users do and assert literal observable outcomes. Delete or rewrite tests that pass when imports return `undefined`. |
 | [Prove It Works](../principle-prove-it-works/SKILL.md) | Before declaring any task done | Verify against the real artifact and runtime path, never a proxy, self-report, or "it compiles". |
 
