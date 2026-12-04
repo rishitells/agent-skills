@@ -35,7 +35,7 @@ Write one clear paragraph. If you're unsure about the intent, ask the user befor
 
 ## Step 3, Spawn Reviewers
 
-Run read-only reviewers concurrently using `interrogate reviewers` from `~/.config/pstack/models.md`. Label them A, B, C, and so on. Resolve entries, substitutions, and the four-reviewer default per `../poteto-mode/references/models.example.md`. Prefer different model families when available and report the actual models used; repeated current-model attempts do not establish cross-family agreement.
+Run reviewers concurrently using `interrogate reviewers` from `~/.config/pstack/models.md`. Label them A, B, C, and so on. Reviewers never edit the working copy, but they may run tests and scripts and write repros in their own scratch directory outside the repository, because behavior findings need a run as proof. Resolve entries, substitutions, and the four-reviewer default per `../poteto-mode/references/models.example.md`. Prefer different model families when available and report the actual models used; repeated current-model attempts do not establish cross-family agreement.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent
@@ -50,10 +50,11 @@ The same filled template goes to all reviewers, so every model applies the code-
 As results come back, build a unified picture:
 
 1. **Parse all findings** from the reviewers
-2. **Identify consensus**. Findings raised by 2+ models independently are highest signal.
-3. **Identify lone-model findings**. Still worth reading, but weight accordingly.
-4. **Deduplicate**. Different models may describe the same issue differently. Merge these and note which models raised it.
-5. **Note disagreements**. If one model flags something and another explicitly says the opposite, that's useful context for the verdict.
+2. **Rerun every proof yourself.** For each behavior finding, rerun its command against the real code. Keep it only when the output shows the failure and the failure breaks the intent. One that does not reproduce goes to Dismissed as "did not reproduce", whatever its severity or how many models raised it. A behavior finding with no proof stays unproven and cannot land in Act On.
+3. **Identify consensus**. Findings raised by 2+ models independently are highest signal.
+4. **Identify lone-model findings**. Still worth reading, but weight accordingly.
+5. **Deduplicate**. Different models may describe the same issue differently. Merge these and note which models raised it.
+6. **Note disagreements**. If one model flags something and another explicitly says the opposite, that's useful context for the verdict.
 
 ## Step 5, Lead Judgment
 

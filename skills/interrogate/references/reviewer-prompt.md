@@ -39,6 +39,7 @@ For each finding, provide:
 2. **Finding**: What the problem is, in concrete terms. Reference specific lines/functions.
 3. **Evidence**: Why you believe this is a problem. Show your reasoning. Don't just assert.
 4. **Suggestion** (optional): What you'd do instead, if you have a concrete alternative. Skip this if you don't have a clear fix.
+5. **Proof** (required for behavior findings): A finding that claims the code does the wrong thing (a bug, data loss, a security hole, a broken contract) must be proven by a run against the real code: a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in a scratch directory outside the repository, never in the working copy. Give the exact command, the output it printed, and the output the intent requires. A behavior claim you did not run is at most a `warning`, marked unproven. Design and code-quality findings do not need a run.
 
 ## What Makes a Good Finding
 
@@ -66,6 +67,7 @@ Return your findings as a structured list. If you have zero findings, say so. An
 **Finding**: What's wrong
 **Evidence**: Why this matters
 **Suggestion**: (optional) What to do instead
+**Proof**: (behavior findings) command, its output, and the output the intent requires
 
 ### 2. [Severity] Short title
 ...

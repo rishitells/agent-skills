@@ -44,7 +44,9 @@ Sanity-check the synthesizer's Accepted list. For any item that would be enforce
 
 Before applying any Accepted edit, present the synthesizer's full Accepted/Rejected/Backlog output to the user and wait for explicit approval. The user picks which subset to apply and may redirect routings. Skill changes affect every future agent in the org. Do not auto-apply.
 
-Backlog items file to whatever devex / backlog tracker your team uses automatically. Only the Accepted list waits for approval.
+Show the Backlog with the rest. File a backlog item to a tracker only when the user approves it.
+
+Edit a skill's source, never an installed copy. Installed copies (for example under `~/.claude/skills/` or `~/.agents/skills/`) are overwritten on the next install, so find the repository or directory the skill was installed from, show that destination before approval, and edit there. Reinstall the skill afterward only if the user asks. Never push or open a PR; the user decides when the edits ship.
 
 For each approved Accepted item, follow the Routing field exactly:
 

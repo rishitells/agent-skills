@@ -41,6 +41,8 @@ Use the helper `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <re
 
 Log decision points and checkpoints, not every action: a fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker surfaced, a gate fixed. For loop runs, one row per iteration. Skip the trivial and self-evident.
 
+A run is one agent conversation, including its later turns and any summary of it. A pickup, a replacement agent, or a new chat starts a new run. When a run adds to a log that already has rows, its first row has phase `start`, and so does its first row after another run's `start` row. So a run that comes back to a log in a later turn first reads the log's last rows to see whether another run wrote since. A `start` row names the `ts` range of the rows before it that this run did not write, and its evidence names this run, such as its session id. Use phase `start` for nothing else.
+
 ## Where it lives
 
 By default the log is a working artifact, not part of any change. Keep it outside the repository, at `~/.config/pstack/trails/<repo>/<task-slug>.tsv` or in your scratch directory, and name the path in your first reply. jj tracks every new file inside the repository, so a trail written there lands in your change, and adding an ignore rule for it lands too.
@@ -55,14 +57,13 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 
 ## Audit the log against the transcript
 
-At the end of the run, before handing back, check the log told the truth. Read the in-scope transcript or tool history through the environment's available interface, per the execution guidance. If it is unavailable, report the audit as incomplete and use only the evidence you can inspect. Walk the log against what actually happened:
+At the end of the run, before handing back, check the log told the truth. Read the in-scope transcript or tool history through the environment's available interface, per the execution guidance. If it is unavailable, report the audit as incomplete and use only the evidence you can inspect. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
 
-- Every row maps to a real action. Cut invented or aspirational entries.
+- Check that every row maps to a real decision or action.
 - Each row's evidence resolves and shows what the row claims.
 - A fork, pivot, or abandoned approach that shaped the work but isn't logged is a gap. Add it.
-- Drop padding.
 
-Fix the log, not the story. If the work diverged from what a row claims, the row is wrong.
+Correct the log, not the story. The audit never edits or removes a row, even an invented one. When a row records neither a real decision nor a real action, or its claim or evidence is wrong, add a row that supersedes it with what actually happened and a pointer that resolves. This audit does not check rows outside this run's stretches. If this run's own work shows one of them is wrong, supersede it like any wrong call.
 
 ## Cross-model review of the trail
 
