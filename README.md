@@ -71,7 +71,7 @@ morning.
 | [shipping](./skills/poteto-mode/playbooks/shipping.md) | independently verify a green stack, then land the contiguous verified run bottom-up through GitHub. |
 | [autonomous run](./skills/poteto-mode/playbooks/autonomous-run.md) | drive a long task to completion without stopping. |
 | [autopilot-full](./skills/poteto-mode/playbooks/autopilot-full.md) | run independent prs to merged with one owner per pr and root verification of each merge-ready head. |
-| [autopilot-stack](./skills/poteto-mode/playbooks/autopilot-stack.md) | build and verify one linear stack of PRs for the operator to review and land. |
+| [autopilot-stack](./skills/poteto-mode/playbooks/autopilot-stack.md) | autopilot-full that stops at verified: build and verify the queue, then hand the PRs to the operator to review and land. PRs stack only where one builds on another. |
 | [session pickup](./skills/poteto-mode/playbooks/session-pickup.md) | resume or take over a prior agent's in-flight work. |
 | [pause safely](./skills/poteto-mode/playbooks/pause-safely.md) | suspend in-flight work cleanly so it can be resumed later. |
 | [multi-phase plan](./skills/poteto-mode/playbooks/multi-phase-plan.md) | work that spans phases or stacked PRs. |
@@ -190,7 +190,7 @@ automate-me:       /automate-me
 
 ## helpers and Comment Sicko
 
-pstack does not ship agent definitions. every helper a playbook spawns opens with the instruction in the mode skill's Subagents section, which makes it read [`poteto-mode`](./skills/poteto-mode/SKILL.md) in full, including its inline principles index, before doing any work. a helper that skips that read drifts.
+pstack does not ship agent definitions. every helper a playbook spawns opens with the instruction in the mode skill's Subagents section, which makes it read [`worker.md`](./skills/poteto-mode/worker.md), the operator's standing rules (the bar, when to stop, jj, PR format), and then [`poteto-mode`](./skills/poteto-mode/SKILL.md) in full, including its inline principles index, before doing any work. helpers pass the `worker.md` line on to any agent they start. a helper that skips those reads drifts.
 
 [Comment Sicko](./skills/no-comments/references/comment-sicko.md) is a read-only comment reviewer shipped as a prompt file. [`/no-comments`](./skills/no-comments/SKILL.md) spawns it with that file as its instructions.
 

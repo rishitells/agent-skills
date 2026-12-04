@@ -16,6 +16,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 Remaining triggers:
 
+- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each helper brief, PR `## Why`, and final report with that goal.
 - Any version-control operation (a change, bookmark, rebase, push, PR, or history read) → the **jj** skill. A repository with a `.jj` directory uses jj, never git. You work in the workspace you were started in. Never create, forget, or delete a workspace, and never touch another one.
 - Nontrivial change, architecture decision, or "are we sure?" → the **how** skill.
 - About to ask the user on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle.
@@ -91,11 +92,17 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Every subagent you spawn inside a playbook step** (code-writing delegates, ad-hoc helpers) **opens with this instruction, with both paths filled in from where you loaded this file:** "Read `<absolute path of this SKILL.md>` in full before any work, including its inline Principles index. Skills live beside it under `<absolute path of the skills directory>`; read `<that directory>/principle-<name>/SKILL.md` for any principle you apply." A helper that skips that read drifts. Routed workflow skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) prescribe their own helpers and models for diverse review. Respect what the skill prescribes.
+The session that receives `/poteto-mode` runs the playbook itself. Spawn helpers for steps, not for the whole playbook.
+
+**Every subagent you spawn inside a playbook step** (code-writing delegates, ad-hoc helpers) **opens with this instruction, with the paths filled in from where you loaded this file:** "Read `<absolute path of this skill's folder>/worker.md` before anything else. Then read `<absolute path of this SKILL.md>` in full before any work, including its inline Principles index. Skills live beside it under `<absolute path of the skills directory>`; read `<that directory>/principle-<name>/SKILL.md` for any principle you apply." A helper that skips that read drifts. Routed workflow skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) prescribe their own helpers and models for diverse review. Respect what the skill prescribes.
 
 **Defaults for every spawn.** Run helpers in the background and keep working while they run. Give helpers the tool access their scope requires, within existing permissions. Read-only helpers must not write, but still need access to the evidence sources; follow the execution guidance. Pass file pointers, not inlined context. Choose the model by role. Trivial mechanical edits go to your fastest model. Prose, judgment, and the hardest changes (cross-cutting design, gnarly concurrency, subtle algorithms) go to your strongest model, whether the task needs judgment on vague intent or is a precisely specified sequence of steps to execute to the letter. Code delegates tier by difficulty between those two. If `~/.config/pstack/models.md` exists, it names models per role for this machine, and the routed skills read it too. Its shape and the full role list are in `references/models.example.md`. Resolve single-helper alternatives and panel entries per that contract. Missing single-helper roles use your own model; missing panel roles use four current-model attempts.
 
-You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. Interrupt-chained resumes silently drop directives, so fire a fresh subagent with consolidated scope rather than trusting a "done" summary. A second opinion is the same prompt against a different model. Agreement is high-signal.
+`worker.md` carries the operator's standing rules (the bar, when to stop, version control, PR format) to every helper, including helpers that routed skills spawn and helpers' own helpers, which never read this file. Keep a helper's brief to the goal and the task.
+
+You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. A second opinion is the same prompt against a model from a different vendor. Agreement is high-signal.
+
+**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior helper's report and bookmark. Resumed helpers silently drop directives. Resume one only when the work needs state that lives in it and is costly to move: its workspace, its uncommitted changes, or a process it still runs.
 
 ## Writing the reply
 
@@ -106,6 +113,8 @@ Write the reply clean as you draft it. A cleanup pass after drafting does not re
 - **A colon as a mid-sentence connector is also out** (unslop rule 14). A colon before a list is fine.
 - **Terse is not an excuse to drop content.** Short sentences, but every section the playbook's reply names stays: details, tradeoffs, choices, open decisions.
 - **Frame impact for the consumer and the maintainer.** Name who the work is for (an end user, a colleague importing the library) and what changes for them before any implementation detail. Then what the next engineer who owns this code inherits. If you can't say what either would notice, the work or the explanation is off.
+- **Label every claim.** Give each claim its evidence, or mark it measured, inferred, or guess.
+- **Never hand the human a check you could run.** Run it and report the result.
 - **Never fabricate a link, citation, or transcript reference.** Link only artifacts you produced or read this session.
 
 Every playbook ends with a reply written this way, PR link as `https://github.com/<owner>/<repo>/pull/<number>`. The per-playbook lines below name only the content unique to that playbook.
@@ -136,7 +145,7 @@ A large or cross-cutting effort (a migration across many call sites, an ambitiou
 - **Shipping.** The half after Babysit. Independently verifying a green stack, then landing the contiguous verified run bottom-up through your forge's CLI (`gh` on GitHub). `playbooks/shipping.md`.
 - **Autonomous run.** A long task to drive to completion without stopping ("run until done", "keep going until X"). `playbooks/autonomous-run.md`.
 - **Autopilot-full.** A queue of independent PRs run to merged with full autonomy. One owner per PR carries build through merge, and the root swarm-verifies each merge-ready head before its owner merges ("autopilot this queue", "full autopilot", one-owner-per-PR programs). `playbooks/autopilot-full.md`.
-- **Autopilot-stack.** A queue of changes built and verified with full autonomy, delivered as one linear reviewed stack of PRs the operator lands herself ("autopilot-stack", "stack them, don't ship", "build the stack, I'll land it"). `playbooks/autopilot-stack.md`.
+- **Autopilot-stack.** Autopilot-full that stops at verified: a queue of changes built and verified with full autonomy, handed to the operator to review and land, with PRs stacked only where one builds on another ("autopilot-stack", "stack them, don't ship", "build the stack, I'll land it"). `playbooks/autopilot-stack.md`.
 - **Session pickup.** Resuming or taking over a prior agent's in-flight work from a transcript, prior-session link, or pushed bookmark. `playbooks/session-pickup.md`.
 - **Pause safely.** Suspending in-flight work cleanly so it can be resumed, on an explicit pause, going offline, an editor restart, or imminent context compaction. The complement to Session pickup. Full steps: `playbooks/pause-safely.md`.
 - **Multi-phase or multi-PR plan.** Work that spans phases or stacked PRs. `playbooks/multi-phase-plan.md`.
