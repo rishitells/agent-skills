@@ -12,7 +12,7 @@ Read `models.example.md` for the role contract and `~/.config/pstack/models.md` 
 
 Run independent helpers concurrently within the available limit and keep doing useful work while they run. Read-only is a restriction on what a helper does. Preserve the tool access needed to inspect evidence, including connectors; use an enforced read-only mode when it supports those reads. Never broaden permissions to make a skill work. If helpers are unavailable or disallowed, perform separate sequential passes and report the lost independence. A gate requiring an independent verifier remains unverified until one is available.
 
-For repository changes, read `../../jj/SKILL.md` first. Writers stay in their assigned workspace and serialize shared writes. Isolate competing attempts in scratch directories or clones; never create or remove the user's workspaces. Record a scratch clone's baseline, return its changes as artifacts, then integrate and verify in the assigned workspace.
+For repository changes, read `../../jj/SKILL.md` first. Writers stay in their assigned workspace and serialize shared writes. Isolate competing attempts in scratch directories or temporary workspaces of your own (per the jj skill); never touch or remove the user's workspaces. Record a temporary workspace's baseline, then integrate and verify in the assigned workspace, and forget the temporary one when done.
 
 ## History and evidence
 

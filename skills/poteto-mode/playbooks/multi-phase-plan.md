@@ -69,9 +69,9 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 
 ### Boot recipe, for every live lane
 
-Each live lane verifies the exact PR head using the automation named below. Use a user-assigned checkout or a scratch clone, never a new jj workspace. Give concurrent instances separate ports and data directories; otherwise serialize the scenarios.
+Each live lane verifies the exact PR head using the automation named below. Use a user-assigned checkout or a temporary workspace of your own (per the jj skill). Give concurrent instances separate ports and data directories; otherwise serialize the scenarios.
 
-- [ ] `jj git clone <url> /tmp/<slug>` (a scratch clone, never a workspace), then `jj new <head commit>` there.
+- [ ] `jj workspace add <dir outside the repository> --name tmp-<slug> -r <head commit>` (a temporary workspace; forget it when done).
 - [ ] <Start the backend and the surface. Wait for ready.>
 - [ ] <Deliver input only through the control skill's commands. Name the read-only diagnostics.>
 - [ ] Save every screenshot to `/tmp/swarm-<pr-id>/worker-<n>/<slug>.png` and return the paths with the report.

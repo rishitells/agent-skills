@@ -29,7 +29,7 @@ Open a todolist with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Run workers concurrently within the available helper limit. Use an environment that can access their input files and verification surface. Serialize shared writes or isolate outputs outside the repository. For a scratch clone, pin the intended base commit and return edits per the jj skill; never create a workspace.
+Run workers concurrently within the available helper limit. Use an environment that can access their input files and verification surface. Serialize shared writes or isolate outputs outside the repository. For a temporary workspace, pin the intended base commit and bring edits home per the jj skill.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 
