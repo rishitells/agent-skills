@@ -7,6 +7,7 @@ Start with a goal and a way to check it. Poteto-mode selects the playbook and su
 ## additional skills
 
 - [`asd-ste100`](./skills/asd-ste100/SKILL.md): rewrite the previous response in ASD-STE100 Simplified Technical English. One-shot, explicit invocation only in Claude Code and Codex.
+- [`eagle-review`](./skills/eagle-review/SKILL.md): parallel risk-partitioned adversarial review for specs, RFCs, large PRs, and stacked changes; proof by `file:line` and trace, spot-verified against the live tree, reusing the same auditors across rounds.
 - [`jj-tidy`](./skills/jj-tidy/SKILL.md): tidy a jj stack after pull requests merged: abandon what landed on trunk, move stacks whose parent merged onto trunk, drop leftover empty changes.
 - [`i-have-adhd`](./skills/i-have-adhd/SKILL.md): action-first, easy-to-scan responses. Imported from [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), with [license and source provenance](./skills/i-have-adhd/UPSTREAM.md). Explicit invocation only in Claude Code and Codex.
 
