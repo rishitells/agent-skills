@@ -23,6 +23,16 @@ The command installs every skill in this collection as a copy for Codex and Clau
 
 See [managing the collection](./docs/skill-management.md) for selective installation, removal, paths, and dependency considerations. Skill instructions and invocation settings are preserved during installation.
 
+## global rules
+
+[`global-rules.md`](./global-rules.md) holds rules for every project. Load it in Claude Code with one line in `~/.claude/CLAUDE.md`, with the path of your checkout:
+
+```
+@~/Projects/agent-skills/global-rules.md
+```
+
+There is no copy to refresh: an edit applies from the next session, also before it is committed.
+
 ## get started
 
 two steps:
