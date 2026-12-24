@@ -9,7 +9,7 @@ Read these before you plan, and let them shape the plan. Go through them again b
 
 **1. Fix the cause.** Find the first place things went wrong and make the change there, not where the problem showed. A guard, retry or fallback is right only when the state it handles is legitimate. Look for the same fault elsewhere.
 
-**2. Find what relies on it before you change it.** Fixing one thing must not break another. Name what will be different for others: values, order, timing, errors, defaults. Find the callers, stored data and tests that assume the old way, and check each one.
+**2. Find what relies on it before you change it.** Don't play whack-a-mole, where fixing one thing breaks another. Name what will be different for others: values, order, timing, errors, defaults. Find the callers, stored data and tests that assume the old way, and check each one.
 
 **3. Keep it simple.** Look for something to delete before you add. Leave out wrappers with one caller and options nobody uses.
 
