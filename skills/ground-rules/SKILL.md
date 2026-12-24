@@ -1,6 +1,6 @@
 ---
 name: ground-rules
-description: "Nine short rules for a good change. Use before planning or implementing any non-trivial code change, and again before calling it done. Also use when writing a spec or judging review findings."
+description: "Ten short rules for a good change. Use before planning or implementing any non-trivial code change, and again before calling it done. Also use when writing a spec or judging review findings."
 ---
 
 # Ground Rules
@@ -24,3 +24,5 @@ Read these before you plan, and let them shape the plan. Go through them again b
 **8. Decide how you will prove it, then see it work.** Choose the check before you write the code. Then use the changed behaviour for real and look at the actual result; a passing build or somebody's report is not proof. Each test should fail when the behaviour breaks, and keep passing when only the internals change. Say plainly what you did not check.
 
 **9. Ask whether a proven finding is a real problem.** A proof can hold up mechanically and still not show a real bug: it shows that something can happen, not that it matters. Before you act on a finding, ask whether it can happen in real use, who it would affect, and whether it breaks what was intended. If you dismiss it, say why.
+
+**10. Put each edit in the jj change it belongs to.** A stack should read as if each jj change had been right the first time. When you revise something an unmerged jj change introduced, such as after a review, a rename or a bug you found, put the edit into that change with `jj squash --into <change>`, not into a new one on top. A new jj change is for a new step, one that makes sense and can be checked on its own. Once a jj change is merged, or others have built on it, leave it alone and put the fix in a new one.
