@@ -26,13 +26,7 @@ See [managing the collection](./docs/skill-management.md) for selective installa
 
 ## global rules
 
-[`global-rules.md`](./global-rules.md) holds rules for every project. Load it in Claude Code with one line in `~/.claude/CLAUDE.md`, with the path of your checkout:
-
-```
-@~/Projects/agent-skills/global-rules.md
-```
-
-There is no copy to refresh: an edit applies from the next session, also before it is committed.
+[`global-rules.md`](./global-rules.md) is a copy of the public rules in my global `~/.claude/CLAUDE.md`. Nothing loads it from here: to use the rules, copy them into your own `CLAUDE.md`.
 
 ## get started
 

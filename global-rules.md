@@ -1,7 +1,6 @@
 # Global rules
 
-Rules for every project, loaded from `~/.claude/CLAUDE.md`. This repository is public: rules that name people, projects or
-private files stay in that file.
+A copy of the public rules in my `~/.claude/CLAUDE.md`. This repository is public, so private rules stay out.
 
 ## jj (Jujutsu VCS)
 
